@@ -1,5 +1,7 @@
 # AIDD Handbook
 
+**[Open web app](https://llyg0102.github.io/AIDD-Handbook/app/index.html)** · [Project site](https://llyg0102.github.io/AIDD-Handbook/?lang=en) · [Imatinib binding pocket](https://llyg0102.github.io/AIDD-Handbook/app/index.html#/complex/2HYY?drug=imatinib&pocket=1)
+
 [中文说明](README.md) · [Data sources](DATA_SOURCES.md) · [Notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md)
 
 An offline molecular reference for Apple silicon Macs running macOS 15 or later. The app interface is in Chinese. The project website includes an English view and an interactive rendering of human ABL kinase bound to imatinib (PDB 2HYY, chain A).

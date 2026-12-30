@@ -3,6 +3,8 @@
 <p align="center">从氨基酸侧链查到官能团，再从药物结构走进实验结合口袋。</p>
 <p align="center">免费开源 · 浏览器在线版 · Apple 芯片 macOS 15+ 桌面版 · 0.9.3 公开预览</p>
 
+**[在线使用](https://llyg0102.github.io/AIDD-Handbook/app/index.html)** · [项目官网](https://llyg0102.github.io/AIDD-Handbook/) · [伊马替尼结合口袋示例](https://llyg0102.github.io/AIDD-Handbook/app/index.html#/complex/2HYY?drug=imatinib&pocket=1)
+
 [English](README.en.md) · [资料来源](DATA_SOURCES.md) · [第三方许可](THIRD_PARTY_NOTICES.md) · [参与贡献](CONTRIBUTING.md) · [官网与发布](docs/release.md)
 
 AIDD 手册是一款面向药学和计算药物设计学习者的桌面速查工具。读论文时，用桌面小卡查看氨基酸的侧链 pKa 和疏水性。点开任一条目，展开窗口可以对齐结构、检索药物或旋转蛋白。内置资料无需联网，收藏、最近查阅和主题偏好保存在本机。

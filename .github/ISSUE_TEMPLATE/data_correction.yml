@@ -1,0 +1,28 @@
+name: 资料纠错或补充
+description: 反馈分子、疾病关联、说明书或来源问题
+title: "[资料] "
+body:
+  - type: markdown
+    attributes:
+      value: 请使用公开资料。请勿提交病历、处方、个人用药信息或未公开的研究数据。
+  - type: input
+    id: record
+    attributes:
+      label: 条目和版本
+      placeholder: 氨基酸缩写、药物中英文名、PubChem CID 或 PDB 编号
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 目前显示的内容和建议改法
+      description: 如涉及说明书，请注明地区、制剂、给药途径和版本日期。
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 可以复核的公开资料
+      description: 附原始数据链接、论文 DOI、说明书 Set ID 或具体章节。无需粘贴原文。
+    validations:
+      required: true

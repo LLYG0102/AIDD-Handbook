@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071619">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>数据来源与隐私 · AIDD 手册</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="index.html"><img width="44" height="44" src="assets/icon.svg" alt=""><b>AIDD</b> <span data-en="Handbook">手册</span></a>
+<div class="actions"><button id="language" type="button" aria-label="Switch to English">EN</button><a class="outline" href="index.html" data-en="← Home">← 回首页</a></div>
+</header>
+<main class="read wrap">
+<h1 data-en="Sources and licenses">数据来源与许可</h1>
+<p data-en="AIDD Handbook is an open source research and teaching tool. The web app and the public Mac edition share the same molecular data. The original code is MIT licensed. Third-party data retain their own terms. See the source package for the full notices, versions and record IDs.">AIDD 手册用于科研与教学。在线版与公开的 macOS 版使用同一套分子数据。原创程序和官网代码采用 MIT 许可，第三方数据按各自条件使用。源码包保留第三方声明、上游版本及结构编号。</p>
+<a class="text-link" href="app/index.html" data-en="Open the web app →">在线使用 →</a>
+<h2 data-en="Amino acids and functional groups">氨基酸与官能团</h2>
+<p data-en="The ionization estimates use a single-site model. Protein environments can change pKa. The Kyte–Doolittle hydropathy scale is from Biopython 1.85 under the BSD 3-Clause license, reproduced in the package. Functional group examples are drawn locally.">侧链电离比例按单个位点估算，具体蛋白环境会影响 pKa。Kyte–Doolittle 疏水性指数取自 Biopython 1.85，源码包附 BSD 三条款许可全文。官能团示例在本地绘制。</p>
+<p><a href="https://doi.org/10.1110/ps.051840806">Thurlkill et al. ↗</a> &ensp; <a href="https://doi.org/10.1002/pro.2647">Fitch et al. ↗</a> &ensp; <a href="https://github.com/biopython/biopython/blob/biopython-185/Bio/SeqUtils/ProtParamData.py">Biopython ↗</a></p>
+<h2 data-en="Molecules and experimental structures">分子与实验结构</h2>
+<p><span data-en="The protein coordinates and chemical components come from the wwPDB archive. The site renders human ABL kinase chain A with imatinib from PDB 2HYY. The ligand is drawn over the protein for visibility. The pocket view shows selected residues. Dashes mark possible hydrogen bonds, not measured affinities.">蛋白坐标和部分化学组分来自 wwPDB 档案。首页用 2HYY 坐标绘制人 ABL 激酶域 A 链与伊马替尼。概览将配体叠绘在前景，局部口袋仅显示部分邻近残基。虚线表示候选氢键，不能用来判断亲和力。</span></p>
+<p><a href="https://www.wwpdb.org/about/usage-policies">wwPDB · CC0 1.0 ↗</a> &ensp; <a href="https://www.rcsb.org/structure/2HYY">RCSB PDB · 2HYY ↗</a> &ensp; <a href="https://doi.org/10.1107/S0907444906047287">Cowan-Jacob et al. ↗</a></p>
+<p>ChEBI data is from <a href="https://www.ebi.ac.uk/chebi/">ChEBI, EMBL-EBI</a> · Release 258 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span data-en="We selected and standardized structures, rendered diagrams and computed properties and conformers with RDKit.">项目筛选并规范化结构，用 RDKit 重绘分子图、计算性质和构象。</span></p>
+<p data-en="The web app uses RDKit.js to search the bundled drug library for substructures and similar molecules. Similarity scores use the Tanimoto coefficient on 2,048-bit Morgan fingerprints of radius 2. A high score alone cannot establish a shared target or effect.">网页版使用 RDKit.js 在内置药物库中检索子结构和相似分子。相似性检索采用半径为 2 的 2048 位 Morgan 指纹，以 Tanimoto 系数排序。仅凭结构相似度无法确定两种分子是否具有相同的靶点或作用。</p>
+<h2 data-en="External references and health information">外部资料与用药边界</h2>
+<p data-en="PubChem and DailyMed are provided by the US National Library of Medicine (NLM). Offline information may be inaccurate or outdated. NLM does not endorse this project. Drug groups are for study. Do not rely on this software for diagnosis, prescribing or dosing.">PubChem 和 DailyMed 由美国国家医学图书馆（NLM）提供。离线资料可能过时或有误，NLM 未为本项目背书。药物分组仅用于学习查阅。请勿据此诊断、开药或调整剂量。</p>
+<p><a href="https://www.nlm.nih.gov/databases/download.html">NLM ↗</a> &ensp; <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem ↗</a> &ensp; <a href="https://dailymed.nlm.nih.gov/dailymed/">DailyMed ↗</a></p>
+<h2 id="privacy" data-en="Privacy">隐私说明</h2>
+<p data-en="The web app stores history, favorites and preferences such as the theme in this browser. There is no account or cloud sync. Clearing site data removes these records. The Mac app stores its own preferences, favorites and recent drugs on the device.">在线版将历史、收藏和主题等偏好保存在当前浏览器的本地存储中。手册没有账号和云端同步功能。清除本站数据会删除这些记录。macOS 桌面版在本机单独保存偏好、收藏和最近查阅的药物。</p>
+<p data-en="The web app processes SMILES in your browser without uploading your input. Loading the app, the search engine or a protein structure still requests files from the host. For example, a request for protein coordinates can identify a PDB entry. The host may keep access logs including IP addresses and file paths.">结构搜索在本机浏览器内计算，手册不会上传你输入的 SMILES。加载网页、结构检索组件和蛋白坐标时，浏览器仍会向托管站点请求文件。蛋白坐标文件的路径可能包含 PDB 编号。托管服务可能记录 IP 地址和文件路径等访问信息。</p>
+<p data-en="This site has no analytics or tracking cookies. Following an external reference may send a search term or record ID to that provider. External websites apply their own privacy policies.">本站未接入访问统计，也不设置追踪 Cookie。打开外部参考链接时，浏览器可能将药名或编号发给相应网站。外部网站遵循各自的隐私政策。</p>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages ↗</a></p>
+<a class="text-link" href="index.html#get" data-en="← Get the source">← 返回下载源码</a>
+</main></body></html>

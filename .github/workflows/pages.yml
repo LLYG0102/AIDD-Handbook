@@ -1,0 +1,44 @@
+name: Publish project website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install molecular drawing dependencies
+        run: python -m pip install --only-binary=:all: -r requirements.txt
+      - uses: actions/configure-pages@v5
+      - name: Verify public manifest and create site
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          git ls-files | LC_ALL=C sort | diff -u scripts/source-files.txt -
+          python scripts/package_site.py --repository "$REPOSITORY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/website
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

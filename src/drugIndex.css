@@ -1,0 +1,63 @@
+/* A compact text index in the drug directory and a separate, searchable history. */
+#lookupButton{flex:none;width:33px;height:33px;display:grid;place-items:center;color:var(--sub);border-radius:9px;background:var(--tile)}
+.search[hidden]+#lookupButton{display:none}
+#lookupButton:hover,#lookupButton[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+.inlineIndex{border:1px solid var(--rule);border-radius:12px;margin:0 0 17px;background:var(--surf);overflow:hidden;container-type:inline-size}
+.recentStrip,.indexHead,.indexLetters,.lookupHeader,.historyRows>div,[data-lookup-drug]{display:flex;align-items:center;min-width:0}
+.recentStrip{padding:9px 12px;gap:7px;border-bottom:1px solid var(--rule)}
+.recentStrip button,.indexHead button,.lookupHeader button{font-size:13px;white-space:nowrap;font-weight:570}
+.recentStrip>button:first-child{color:var(--sub);flex:none}
+.recentStrip>button:first-child:hover,.indexHead .moreNames{color:var(--accent)}
+.recentStrip>button span{margin-left:2px}
+.recentStrip>[data-lookup-drug]{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:5px 9px;font-size:14px}
+.indexHead{gap:10px;padding:9px 12px 6px}
+.indexHead strong{font-size:15px;font-weight:620;margin-right:auto}
+.indexHead small{font-size:13px;font-weight:510;color:var(--sub);margin-left:4px}
+.indexHead .switch button{padding:1px 9px}
+.indexLetters{padding:0 9px 6px;gap:1px}
+.indexLetters button{height:23px;flex:1;font-weight:600;color:var(--sub);font-size:13px;border-radius:5px}
+.indexLetters button[aria-current],.indexLetters button:hover{background:var(--accent-soft);color:var(--accent)}
+.indexRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;overflow:auto;scrollbar-width:thin;background:var(--paper);border-top:1px solid var(--rule);align-content:start}
+.inlineIndex .indexRows{height:133px}
+.indexRows [data-lookup-drug]{text-align:left;gap:9px;padding:0 12px;height:33px;box-shadow:0 1px 0 color-mix(in srgb,var(--rule) 55%,transparent)}
+.indexRows [data-lookup-drug]:nth-child(even){border-left:1px solid var(--rule)}
+.indexRows [data-lookup-drug]:is(:hover,:focus-visible){background:var(--accent-soft);color:var(--accent);outline-offset:-2px}
+.indexRows b,.indexRows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.indexRows b{font-size:14px;font-weight:550;flex:none;max-width:68%}
+.indexRows span{color:var(--sub);font-size:13px}
+.indexRows:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#drugLookup{position:fixed;z-index:40;top:54px;right:15px;width:min(498px,calc(100vw - 30px));max-height:calc(100vh - 68px);
+ display:flex;flex-direction:column;gap:10px;background:var(--surf);padding:14px;border-radius:15px;border:1px solid var(--rule);box-shadow:0 12px 44px #0817203b,0 1px 3px #08172018}
+.lookupHeader{gap:10px}
+.lookupHeader .switch{margin-right:auto;height:31px}
+.lookupHeader .switch button{font-size:14px;padding:2px 12px}
+.lookupHeader [data-index-close]{font-size:20px;line-height:26px;width:26px;font-weight:400;color:var(--sub);border-radius:50%;background:var(--tile)}
+#clearRecent{color:var(--sub);padding:4px 7px;border-radius:7px}
+#clearRecent:hover,.historyRows [data-forget]:hover{color:var(--acid);background:var(--tile)}
+#lookupInput{width:100%;height:34px;flex:none;border:0;background:var(--tile);border-radius:9px;padding:0 11px;color:var(--ink);appearance:none;-webkit-appearance:none}
+#lookupInput::placeholder{color:var(--sub)}
+#lookupResults{min-height:0}
+#lookupResults .nameBlock,.historyRows>div>[data-lookup-drug]{flex:1}
+#lookupResults,#lookupResults .nameBlock{display:flex;flex-direction:column;min-height:0}
+#lookupResults .indexRows{flex:0 1 auto;border-radius:9px;border:1px solid var(--rule);max-height:330px;overscroll-behavior:contain}
+#lookupResults .indexHead{padding:0 1px 6px}
+#lookupResults .indexLetters{padding:0 0 6px}
+#lookupResults .moreNames{display:none}
+#lookupResults .historyRows{display:block}
+.historyRows>div{border-bottom:1px solid var(--rule)}
+.historyRows>div:last-child{border-bottom:0}
+.historyRows>div>[data-lookup-drug]{height:39px;box-shadow:none}
+.historyRows [data-forget]{width:28px;height:28px;border-radius:8px;margin-right:5px;font-size:17px;color:var(--sub)}
+.indexEmpty{color:var(--sub);text-align:center;padding:20px 5px}
+@container (max-width:510px){
+ .recentStrip [data-lookup-drug]:nth-of-type(n+5){display:none}
+ .indexRows b{max-width:73%}
+ .indexRows [data-lookup-drug]{gap:6px;padding:0 8px}
+ .indexLetters button{font-size:12px}
+}
+.desktop .inlineIndex{margin-bottom:9px}
+.desktop .inlineIndex .indexRows{height:100px}
+.desktop .indexHead{padding:5px 9px 4px}
+.desktop .indexLetters{padding:0 6px 4px}
+.desktop .recentStrip{padding:5px 8px}
+.desktop .recentStrip>[data-lookup-drug]{padding:4px 7px}

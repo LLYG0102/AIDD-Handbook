@@ -1,0 +1,169 @@
+/* Four fixed tabs share a header between the compact lookup and the atlas. */
+main{position:relative}
+#rxMode,.dirLink,.batchLine button,.detailShortcuts button,.quickLinks button,.pickLine button,.fastCompare,#tray>button{
+  color:var(--accent);background:var(--accent-soft);border-radius:8px;font-weight:580;font-size:13px;padding:6px 10px;white-space:nowrap
+}
+#rxMode{font-size:14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 11%,var(--paper))}
+.shelf-nav nav button{font-weight:560}
+.shelf-nav nav button[aria-pressed=true]{color:var(--accent)}
+.inDirectory .shelf>:not(.shelf-nav),.inDirectory .detail>:not(.tools){display:none!important}
+.inDirectory .shelf,.inDirectory .detail{background:var(--surf);border:0}
+.inDirectory .detail{padding-left:0}
+#directory{position:absolute;inset:57px 0 0;display:grid;grid-template-columns:clamp(212px,25%,282px) minmax(0,1fr);border-top:1px solid var(--rule);background:var(--surf)}
+#reader{background:var(--paper);min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+#crumbs{display:flex;align-items:center;gap:7px;color:var(--sub);min-height:41px;flex-wrap:wrap;padding:7px 20px;border-bottom:1px solid var(--rule);line-height:1.4;font-size:13px}
+#crumbs button:hover,.dirLink:hover{text-decoration:underline}
+#crumbs button{font-weight:520;color:var(--accent)}
+#crumbs i{font-size:17px;font-style:normal;color:var(--sub)}
+#crumbs strong{font-weight:540}
+#tree,#sheet{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#tree{padding:7px 8px 18px;border-right:1px solid var(--rule)}
+.treeRoot{display:flex;width:100%;justify-content:space-between;align-items:center;height:32px;color:var(--sub);font-weight:610;font-size:13px;padding:0 9px 0 13px;margin-bottom:5px}
+.branch{display:flex;align-items:center;min-height:35px;border-radius:8px;padding-left:calc(var(--level) * 12px)}
+.branch:hover,.treeRoot:hover{background:var(--tile)}
+.branch i,.twist{width:25px;flex-shrink:0}
+.twist{height:29px;color:var(--sub);font-size:19px;line-height:1}
+.twist[aria-expanded=true]{transform:rotate(90deg)}
+.branch>button[data-node]{text-align:left;display:flex;align-items:center;justify-content:space-between;flex:1;gap:5px;padding:7px 9px 7px 0;line-height:1.45;overflow-wrap:anywhere}
+.branch small,.treeRoot span{font-size:12px;font-weight:500;color:var(--sub)}
+.branch[data-inpath=true]{color:var(--accent);font-weight:620}
+.branch[data-current=true]{background:color-mix(in srgb,var(--accent) 15%,var(--surf))}
+#sheet{flex:1;padding:15px 20px 28px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;outline-offset:-3px}
+.sheetHeading,.dirShortcuts,.pickLine,.quickLinks,.batchLine,.detailShortcuts,.setTitle,.learnLinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sheetHeading{gap:7px 12px;margin-bottom:12px}
+.sheetHeading h2{font-size:22px}
+.sheetHeading>span,.dirShortcuts>b,.pickLine>b,.setTitle small{font-size:13px;font-weight:510;color:var(--sub)}
+.dirShortcuts,.quickLinks,.batchLine,.pickLine{margin:8px 0 12px}
+.dirShortcuts{gap:5px 8px}
+.dirLink,.pickLine button,.quickLinks button{padding:5px 9px;font-size:13px}
+.dirLink{white-space:normal;text-align:left}
+.dirLink span{font-size:14px}
+.quickLinks button,.pickLine button,.batchLine button,.detailShortcuts button{color:var(--ink);background:var(--tile)}
+.pickLine button[aria-pressed=true],.batchLine .primaryDir,#tray>button:last-child{color:var(--paper);background:var(--accent)}
+.dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px;margin:14px 0}
+.dirCard{display:flex;align-items:center;gap:9px;border-radius:12px;border:1px solid var(--rule);min-height:70px;padding:11px 13px;background:linear-gradient(135deg,color-mix(in srgb,var(--surf) 80%,var(--paper)),var(--paper))}
+.dirCard i{display:grid;place-items:center;flex:none;border-radius:11px;width:36px;height:36px;background:color-mix(in srgb,var(--hue) 10%,var(--paper));color:var(--hue)}
+.dirCard svg{width:21px;height:21px}
+.dirCard span{min-width:0;flex:1;text-align:left}
+.dirCard b{font-size:15px;line-height:1.4;font-weight:620}
+.dirCard small{display:block;font-size:12px;margin-top:3px;color:var(--sub);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dirCard em{font-style:normal;color:var(--sub);font-size:13px}
+.dirCard strong{color:var(--accent);font-size:20px;font-weight:450}
+.dirCard:hover,.sample:has([data-open]:hover){border-color:var(--accent);background:var(--accent-soft)}
+.dirDrugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(164px,100%),1fr));gap:9px;margin:9px 0 17px}
+.sample,.quickTile{position:relative;min-width:0;min-height:0}
+.sample{border-radius:12px;background:var(--paper);border:1px solid var(--rule)}
+.sample button[data-open]{display:block;text-align:center;width:100%;padding:10px 10px 9px;border-radius:12px}
+.sample button[data-open]>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sampleTag{color:var(--accent);font-size:12px;font-weight:560;margin-right:23px;text-align:left;height:20px;line-height:20px}
+.sampleFigure{width:100%;height:94px;margin:4px 0}
+.sampleFigure svg{height:100%;width:100%;display:block}
+.sample b{font-size:15px;font-weight:620}
+.sample small{font-size:12px;color:var(--sub)}
+.lead{font-size:15px;line-height:1.65;margin:0 0 10px}
+.learn{border-radius:10px;background:var(--surf);margin:8px 0;padding:0 13px}
+.learn summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);padding:10px 0}
+.learn .rxFields>div{font-size:14px;line-height:1.6;padding:7px 0;grid-template-columns:102px 1fr}
+.learn .rxFields{margin:0}
+.learnLinks{padding:10px 0;gap:7px 12px;font-size:13px}
+.scopeNote{margin:5px 0 12px}
+.setTitle{margin:16px 0 6px}
+.setTitle .dirLink{font-size:15px;color:var(--ink);padding:0;background:none}
+.setTitle .dirLink span{color:var(--accent)}
+.setTitle .fastCompare{margin-left:auto;padding:4px 9px}
+.moreLinks .links{margin:12px 0}
+.quickTile .entry{width:100%;height:100%}
+#catalog .quickTile .tile-head{padding-right:24px}
+#catalog.drug.ordered .quickTile{height:150px}
+.cartAdd,.rxCardHead .cartAdd,.detailShortcuts .cartAdd{
+  display:grid;place-items:center;font-size:17px;height:25px;width:25px;line-height:1;flex-shrink:0;border-radius:50%;color:var(--accent);background:var(--accent-soft);padding:0
+}
+.cartAdd:is(:hover,[aria-pressed=true]){color:var(--paper);background:var(--accent)}
+.sample .cartAdd,.quickTile .cartAdd{position:absolute;right:7px;top:6px}
+.detailShortcuts{gap:4px;margin:7px 0}
+.detailShortcuts .batchLine{margin:0;gap:5px}
+.detailShortcuts button{font-size:12px;padding:5px 7px}
+.detailShortcuts [data-cart]:not(.cartAdd){color:var(--sub);background:none;padding:4px 3px}
+.rxCardHead button:first-child{margin-right:auto}
+.rxWide .rxCompareBar{position:sticky;top:0;z-index:3;padding:4px 0 7px}
+.rxCompareBar button{font-size:13px}
+.rxWide .rxTable{overflow:auto;max-height:calc(100vh - 157px);scrollbar-width:auto;overscroll-behavior:contain}
+.rxWide .rxTable thead th{position:sticky;top:0;z-index:2}
+.rxWide .rxTable thead th:first-child{z-index:3}
+.rxWide .rxTable .rxCmpDiagram{height:112px}
+.rxWide .rxTable thead tr th{border-bottom:2px solid var(--rule)}
+.withTray main{height:calc(100% - 56px)}
+#tray{height:56px;background:var(--surf);border-top:1px solid var(--rule);display:flex;padding:9px 16px;align-items:center;gap:9px}
+#trayCount{font-weight:620;font-size:14px}
+#trayItems{flex:1;min-width:0;display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
+#trayItems>div{background:var(--paper);border-radius:9px;display:flex;white-space:nowrap;align-items:center;padding:4px 3px 4px 9px;gap:3px;flex:none}
+#trayItems button{font-size:13px}
+#trayItems button:last-child{width:23px;height:23px;font-size:16px;color:var(--sub);line-height:1}
+#tray>button:last-child{padding:8px 17px}
+#tray>button:disabled{opacity:.56;cursor:default}
+#trayItems button:hover{color:var(--accent)}
+.inspecting #tray{display:none}
+.inspecting.withTray main{height:100%}
+@media(max-width:859px){
+  #tree{display:none}
+  #directory{display:block}
+  #reader{height:100%}
+}
+.desktop #directory{top:47px}
+.desktop #reader #sheet{padding:9px 12px 15px}
+.desktop #crumbs{min-height:32px;padding:4px 12px;font-size:12px}
+.desktop .dirGrid{gap:6px;margin:8px 0;grid-template-columns:1fr}
+.desktop .dirCard{min-height:52px;padding:7px 10px}
+.desktop .dirCard i{height:32px;width:32px}
+.desktop .sheetHeading h2{font-size:17px}
+.desktop .sheetHeading{margin-bottom:5px}
+.desktop .shelf-nav nav{font-size:13px}
+.desktop .shelf-nav{grid-template-columns:minmax(0,1fr) 91px;gap:6px}
+.desktop .quickTile .cartAdd{display:none}
+.desktop #compareButton{font-size:13px;padding:0 6px}
+.desktop #rxMode{font-size:13px}
+.desktop .dirShortcuts{margin:5px 0}
+.desktop .dirShortcuts button{font-size:12px;padding:4px 6px}
+.desktop #browseCount{font-size:12px}
+
+
+#treeToggle{display:none;flex-shrink:0;width:34px;height:34px;place-items:center;color:var(--accent);background:var(--tile);border-radius:9px}
+@media(min-width:860px){.inDirectory #treeToggle{display:grid}}
+.hideTree #directory{display:block}
+.hideTree #tree{display:none}
+.hideTree #reader{height:100%}
+#scopeBar{display:flex;align-items:center;gap:9px;min-width:0;height:44px;font-size:14px}
+#scopeBar button{color:var(--accent);font-weight:580;white-space:nowrap}
+#scopeBar button:first-child{overflow:hidden;text-overflow:ellipsis;text-align:left}
+#scopeBar button:last-child{margin-left:auto;flex-shrink:0;font-size:13px}
+#scopeBar small{color:var(--sub);white-space:nowrap}
+.detailShortcuts>span{font-size:12px;color:var(--sub);margin-right:auto}
+.detailShortcuts:has([data-batch=gen])>span{display:none}
+.detailShortcuts .cartAdd{margin-right:auto}
+.detailShortcuts:not(:has([data-batch=gen])) .cartAdd{margin-right:0}
+#sheet .sampleTag{font-weight:540}
+#reader:not(:has(#crumbs i)) #crumbs{display:none}
+#reader:not(:has(#crumbs i)) #sheet{padding-top:22px}
+.desktop #reader:not(:has(#crumbs i)) #sheet{padding-top:10px}
+.dirCard small{font-size:12.5px}
+
+
+/* Detail reached through the tree has one scope bar in place of the three filter rows. */
+.shelf:has(#catalog.drug):has(#scopeBar:not([hidden])){grid-template-rows:34px 44px 0 0 minmax(0,1fr)}
+.quickLinks [data-dir=series]{background:var(--accent);color:var(--paper)}
+.seriesGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(266px,100%),1fr));gap:11px}
+.seriesCard{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:13px 14px 12px;background:linear-gradient(170deg,var(--surf),var(--paper));border-radius:13px;border:1px solid var(--rule)}
+.seriesCard:hover{border-color:var(--accent)}
+.seriesCard>span{display:flex;justify-content:space-between;gap:6px;text-align:left;font-size:15px;font-weight:630}
+.seriesCard>span b{font-size:18px;line-height:1;color:var(--accent)}
+.seriesCard>div{display:flex;align-items:center;gap:5px}
+.seriesCard>div>span{flex:1;min-width:0;color:var(--sub);font-size:13px}
+.seriesCard i{display:block;height:72px}
+.seriesCard svg{display:block;height:100%;width:100%;color:var(--ink)}
+.seriesCard strong{color:var(--accent)}
+.seriesCard small{border-top:1px solid var(--rule);padding:8px 0 0;color:var(--accent);font-size:13px;font-weight:570}
+@media(max-width:860px){
+  .detailShortcuts{gap:3px}
+  .detailShortcuts .batchLine{gap:4px}
+  .detailShortcuts .batchLine button{font-size:12px;padding:5px 6px}
+}

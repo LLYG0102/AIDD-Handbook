@@ -1,0 +1,66 @@
+/* The original two palettes also supply the automatic system appearance.
+   Fixed choices explicitly set the scheme for WebKit controls and SVGs. */
+:root {
+  color-scheme:light dark;
+  --surf:light-dark(#f4f8fa,#1e2a33);
+  --paper:light-dark(#fdfefe,#17222b);
+  --tile:light-dark(#e7eef1,#2a3945);
+  --rule:light-dark(#d8e2e6,#394956);
+  --ink:light-dark(#1b313e,#eef4fa);
+  --sub:light-dark(#516671,#b6c5ce);
+  --accent:light-dark(#006b5d,#78e0c7);
+  --acid:light-dark(#ad3651,#ff9aaf);
+  --base:light-dark(#1f5db0,#92bfff);
+  --polar:light-dark(#00735f,#64e0be);
+  --alk:light-dark(#815319,#edc380);
+  --aro:light-dark(#7444a5,#d4adff);
+
+  /* Element hues have the same meaning across all palettes. */
+  --n:light-dark(#104da3,#7ebfff);
+  --o:light-dark(#b0253f,#ff9498);
+  --s:light-dark(#805302,#ffd16e);
+  --halogen:light-dark(#00663c,#78dfa1);
+  --purple:light-dark(#64379f,#d4afff);
+
+  --accent-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));
+  --highlight:color-mix(in srgb,var(--accent) 80%,var(--paper));
+}
+:root[data-theme="light"] { color-scheme:light }
+:root[data-theme="dark"] { color-scheme:dark }
+
+:root[data-theme="paper"] {
+  color-scheme:light;
+  --surf:#f5ebda; --paper:#fffaf0; --tile:#eddfc8; --rule:#ddcdb5;
+  --ink:#362b23; --sub:#6a5547; --accent:#923f22;
+  --acid:#9a3547; --base:#2b5797; --polar:#086859; --alk:#784a13; --aro:#754780;
+}
+:root[data-theme="mint"] {
+  color-scheme:light;
+  --surf:#e3f3ed; --paper:#f7fdf9; --tile:#d2e9e1; --rule:#bcd9d0;
+  --ink:#132f2b; --sub:#44635d; --accent:#00614f;
+  --acid:#ad304d; --base:#20599c; --polar:#006454; --alk:#77501b; --aro:#69449a;
+}
+:root[data-theme="rose"] {
+  color-scheme:light;
+  --surf:#fae9ee; --paper:#fff8fa; --tile:#f3dce6; --rule:#e7c8d5;
+  --ink:#3d2232; --sub:#704e5f; --accent:#97335d;
+  --acid:#a12d43; --base:#3a52a0; --polar:#076653; --alk:#774817; --aro:#754195;
+}
+:root[data-theme="ocean"] {
+  color-scheme:dark;
+  --surf:#122343; --paper:#0c1933; --tile:#20375c; --rule:#334d72;
+  --ink:#eef5ff; --sub:#b1c5e4; --accent:#80ccff;
+  --acid:#ff99b0; --base:#87bcff; --polar:#6ddcca; --alk:#f4cb8c; --aro:#c6afff;
+}
+:root[data-theme="violet"] {
+  color-scheme:dark;
+  --surf:#2c2441; --paper:#211b31; --tile:#403451; --rule:#534969;
+  --ink:#f6f1ff; --sub:#c7badb; --accent:#d0afff;
+  --acid:#ff9cad; --base:#99caff; --polar:#84dfc7; --alk:#f6cb98; --aro:#d3b0ff;
+}
+:root[data-theme="graphite"] {
+  color-scheme:dark;
+  --surf:#252628; --paper:#191a1c; --tile:#353639; --rule:#494b4e;
+  --ink:#f1f1f1; --sub:#c0c2c6; --accent:#efbd70;
+  --acid:#eba0aa; --base:#97bdec; --polar:#90cfb4; --alk:#e7bf88; --aro:#c7afef;
+}

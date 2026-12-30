@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>AIDD 手册 · 分子速查</title>
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="browse.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="directory.css">
+<link rel="stylesheet" href="lineage.css">
+<link rel="stylesheet" href="drugIndex.css">
+</head>
+<body class="desktop">
+<main>
+<section class="shelf" aria-label="桌面速查卡">
+  <div class="shelf-nav">
+    <nav class="tabs" aria-label="资料类型">
+      <button data-tab="aa">氨基酸</button><button data-tab="group">药化手册</button><button data-tab="drug">药物图鉴</button><button data-tab="disease">疾病索引</button>
+    </nav>
+    <button data-compare="toggle" id="compareButton" aria-pressed="false" title="点选多个氨基酸，或按住 ⌘ 点击另一项直接比较">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="3" height="14" width="6.5" rx="1.5"/><rect x="12" y="3" height="14" width="6.5" rx="1.5"/></svg>
+      <span>多选对比</span>
+    </button>
+    <button id="rxMode" hidden></button>
+    <output id="browseCount" hidden></output>
+  </div>
+  <div id="aminoBar">
+    <div class="aa-sections" role="group" aria-label="氨基酸分类">
+      <button data-section="aa">标准 <small>20</small></button>
+      <button data-section="extra">非天然 <small>35</small></button>
+    </div>
+    <div class="switch" role="group" aria-label="性质"><button data-mode="pka">侧链 pKa</button><button data-mode="kd">疏水性</button></div>
+    <div class="switch" id="families" role="group" aria-label="非天然氨基酸分组" hidden>
+      <button data-family="peptide">多肽常用</button><button data-family="modified">取代与修饰</button><button data-family="mirror">D 型</button>
+    </div>
+  </div>
+  <div id="strip">
+    <div class="switch" role="group" aria-label="排列方式"><button data-layout="codes">简表</button><button data-layout="draw">结构</button></div>
+    <span id="stripText"></span>
+    <div id="fontControls" role="group" aria-label="简表字号">
+      <button data-size="-2" aria-label="减小简表字号" title="减小简表字号">A−</button>
+      <output id="fontSize" aria-label="当前简表字号">17</output>
+      <button data-size="2" aria-label="增大简表字号" title="增大简表字号">A+</button>
+    </div>
+  </div>
+  <div id="scopeBar" hidden></div>
+  <section id="rxBrowser" hidden>
+    <div class="rxNav">
+      <div class="rxRoutes" role="group" aria-label="查药方式">
+        <button data-route="drug">按药物</button><button data-route="target">按靶点</button><button data-route="structure">按结构</button>
+      </div>
+      <span id="rxCount"></span>
+      <button data-rx="filters" id="moreFilters" aria-expanded="false">
+        <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M1 5H4M8 5H15M1 11H9M13 11H15"/><circle cx="6" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg>筛选
+      </button>
+    </div>
+    <div id="rxFacet" hidden>
+
+      <select id="target" aria-label="靶点"></select>
+      <select id="motif" aria-label="按官能团筛选"></select>
+
+    </div>
+
+  </section>
+  <div id="browseTools" hidden>
+    <select id="category" aria-label="按类别筛选"></select>
+    <button data-browse="lock" id="categoryLock" aria-label="锁定类别" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path class="open" d="M6 8.7V6a4 4 0 0 1 8 0"/><path class="closed" d="M6 8.7V6a4 4 0 0 1 8 0v2.7"/>
+        <rect x="3.5" y="8.7" width="13" height="9.3" rx="2.3"/><path d="M10 12.2v2.4"/>
+      </svg>
+      <span>锁定</span>
+    </button>
+    <select id="rxFamily" aria-label="药物家族"></select>
+    <button data-browse="saved" id="onlySaved" title="只看已收藏的条目">☆ 收藏</button>
+    <button data-browse="clear" id="clearFilters" title="清除筛选" aria-label="清除筛选">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4v5h5M3 9a7 7 0 1 1 1.5 5.5"/>
+      </svg>
+    </button>
+  </div>
+  <div id="rxAdvanced" hidden>
+    <div class="rxLine">
+      <select id="generation" aria-label="药物代际"></select>
+      <button data-rx="order" id="rxOrder">按代排列</button>
+      <button data-rx="withPocket" id="hasPocket">有复合物</button>
+    </div>
+    <div id="spectrum"></div>
+  </div>
+  <div id="catalog"></div>
+  <div id="legend"></div>
+</section>
+<section class="detail" aria-label="分子详情">
+  <div class="tools">
+    <button id="goBack" data-browse="back" title="返回上一个条目" aria-label="返回上一个条目" hidden>‹</button>
+    <div id="compareTools" hidden>
+      <strong id="pickCount" aria-live="polite"></strong>
+      <button data-compare="clear">清空</button>
+      <button data-compare="wide">展开</button>
+      <button data-compare="toggle" id="wideExit" hidden>退出对比</button>
+    </div>
+    <div id="rxControls" hidden></div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7"/><path d="M15 15l5 5" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="His94、Orn、4G0C…" aria-label="搜索疾病、药物、靶点、基团或残基" spellcheck="false" autocomplete="off">
+    </label>
+    <button id="lookupButton" data-lookup="toggle" aria-expanded="false" aria-controls="drugLookup" title="药物历史与全部药名" aria-label="药物历史与全部药名">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v5h5M3.4 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>
+    </button>
+    <button id="treeToggle" title="收起左侧目录" aria-label="切换左侧目录" aria-pressed="true" data-dir="tree">
+      <svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1.5" y="2" width="17" height="14" rx="2.5"/><path d="M8 2v14M4 6h1.5M4 9h1.5M4 12h1.5"/></svg>
+    </button>
+    <div class="switch" role="group" aria-label="分子视图"><button data-dim="2">2D</button><button data-dim="3">3D</button></div>
+  </div>
+  <div class="valuebar" id="comparePH" role="group" aria-label="对比共用 pH" hidden></div>
+  <div id="miss" role="status" hidden>没有找到匹配条目</div>
+  <article aria-live="polite"></article>
+</section>
+<section id="directory" aria-label="分级浏览" hidden>
+  <aside id="tree" aria-label="分类目录"></aside>
+  <div id="reader">
+    <div id="crumbs" aria-label="浏览路径"></div>
+    <div id="sheet" tabindex="0"></div>
+  </div>
+</section>
+</main>
+<section id="drugLookup" role="dialog" aria-label="药名速查" hidden>
+  <div class="lookupHeader">
+    <div class="switch">
+      <button data-lookup="recent">最近查看</button><button data-lookup="all">全部药名</button>
+    </div>
+    <button id="clearRecent" data-clear-recent hidden>清空</button>
+    <button data-index-close title="关闭" aria-label="关闭药名速查">×</button>
+  </div>
+  <input id="lookupInput" type="search" placeholder="药名、拼音首字母、PDB 编号…" aria-label="搜索药名或历史记录" spellcheck="false" autocomplete="off">
+  <div id="lookupResults"></div>
+</section>
+<aside id="tray" aria-label="药物对比栏" hidden>
+  <strong id="trayCount" aria-live="polite"></strong><div id="trayItems"></div>
+  <button data-cart-op="clear">清空</button>
+  <button data-cart-op="start">开始对比</button>
+</aside>
+<script src="chemistry.js"></script>
+<script src="library.js"></script>
+<script src="indications.js"></script>
+<script src="clinical.js"></script>
+<script src="explore.js"></script>
+<script src="browse.js"></script>
+<script src="ribbon.js"></script>
+<script src="complexView.js"></script>
+<script src="pocket.js"></script>
+<script src="ball.js"></script>
+<script src="detail.js"></script>
+<script src="compare.js"></script>
+<script src="rxDetail.js"></script>
+<script src="rxCompare.js"></script>
+<script src="topicNotes.js"></script>
+<script src="rxTaxonomy.js"></script>
+<script src="lineage.js"></script>
+<script src="directory.js"></script>
+<script src="drugIndex.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

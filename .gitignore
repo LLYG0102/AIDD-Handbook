@@ -1,0 +1,37 @@
+# Local outputs and scientific scratch data
+/build/
+/dist/
+/cache/
+/data-cache/
+/clinical_candidates*.json
+/candidates*.json
+*.app/
+*.dmg
+*.zip
+*.log
+*.dSYM/
+.DS_Store
+._*
+__MACOSX/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.swiftpm/
+.build/
+DerivedData/
+.vscode/
+.idea/
+# Local configuration and signing material
+.env
+.env.*
+*.pem
+*.key
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.entitlements.local
+/site/app/

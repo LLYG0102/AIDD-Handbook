@@ -1,0 +1,60 @@
+/* The diagram follows the article width even when a sidebar opens or collapses. */
+.lineage{container:lineage / inline-size;min-width:0;padding:1px 0 12px;line-height:1.5}
+.lnHead,.lnActions,.lnCap,.lnSources{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.lnHead{justify-content:space-between;gap:9px 15px}
+.lnHead h2{font-size:20px}
+.lnHead .eyebrow{font-weight:600;margin:0 0 3px}
+.lnActions button{font-size:13px;line-height:1.4;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:5px 10px}
+.lnActions button:first-child{background:var(--accent);color:var(--paper)}
+.lnLead{font-size:14px;margin:12px 0 7px;line-height:1.6}
+.lnLink{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px 0;padding:7px 8px 8px;color:var(--accent);background:var(--accent-soft);border-radius:10px}
+.lnLink b{font-size:14px;font-weight:620;flex-shrink:0}
+.lnLink span{flex:1;max-width:180px;position:relative;text-align:center;font-size:12px;padding:0 0 3px;border-bottom:1px solid var(--accent);margin-top:-2px;color:var(--ink)}
+.lnLink span:before,.lnLink span:after{content:'';position:absolute;bottom:-3px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.lnLink span:before{left:0}
+.lnLink span:after{right:0}
+.lnLink.directed span:after{background:none;border-radius:0;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:rotate(45deg);bottom:-4px}
+.lnLegend,.lnNotice,.lnSources{font-size:12px;color:var(--sub);margin:7px 0;line-height:1.55}
+.lnLegend b{border-radius:4px;padding:1px 3px;background:color-mix(in srgb,var(--s) 14%,var(--paper));color:var(--s);font-weight:580}
+.lnSources{gap:4px 14px}
+.lnGrid,.lnPath{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px;align-items:stretch;margin:10px 1px}
+.lnPath{grid-template-columns:repeat(2,minmax(0,1fr));position:relative}
+.lnCard{min-width:0;position:relative;display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--rule);background:var(--paper);padding:7px}
+.lnCard:has(.lnVisit:is(:hover,:focus-visible)){border-color:var(--accent)}
+.lnPath .lnCard{background:linear-gradient(172deg,var(--accent-soft),var(--paper) 90px)}
+.lnCap{gap:4px;min-height:24px;align-items:center}
+.lnTag{color:var(--accent);font-size:12.5px;font-weight:620}
+.lnSeries{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:5px;font-size:11px;font-weight:650;color:var(--sub);background:var(--tile)}
+.lineage .lnCap .cartAdd{position:static;flex-shrink:0;margin-left:auto;height:24px;width:24px;border-radius:50%;font-size:16px;line-height:1;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft)}
+.lineage .lnCap .cartAdd:is(:hover,[aria-pressed=true]){color:var(--paper);background:var(--accent)}
+.lnVisit{display:block;text-align:left;width:100%;border-radius:6px}
+.lnVisit:hover strong,.lnVisit:focus-visible strong{color:var(--accent)}
+.lnName{display:block;margin:0 2px;overflow-wrap:anywhere}
+.lnName strong,.lnName small{display:block}
+.lnName strong{font-weight:640;font-size:15px}
+.lnName small{font-size:12px;color:var(--sub)}
+.lnImage{display:grid;place-items:center;width:100%;height:clamp(92px,23cqi,139px)}
+.lnImage svg{width:100%;height:100%;display:block;min-width:0;min-height:0}
+.lnImage [data-glow=delta]{display:block;fill:none;stroke:var(--s);opacity:.28;stroke-width:12px;stroke-linecap:round}
+.lnCard p{border-top:1px solid var(--rule);padding-top:7px;margin:7px 2px 2px;font-size:13px;overflow-wrap:anywhere;line-height:1.55}
+.lnRemainder h3{font-size:14px;margin:15px 0 7px;font-weight:620}
+.lnRemainder .lnCard{background:var(--surf);border-color:transparent}
+.lnGrid .lnImage{height:clamp(86px,20cqi,121px)}
+.lnGrid .lnCard:only-child{max-width:400px}
+.lnGrid .lnCard:only-child .lnImage{height:166px}
+@container lineage (min-width:510px){
+  .lnPath:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lnGrid{grid-template-columns:repeat(auto-fit,minmax(163px,1fr))}
+}
+@container lineage (min-width:695px){
+  .lnPath{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .lnCard{padding:10px}
+  .lnGrid{grid-template-columns:repeat(auto-fit,minmax(189px,1fr))}
+  .lnCard p{font-size:14px}
+}
+@container lineage (max-width:302px){
+  .lnPath,.lnGrid{grid-template-columns:1fr}
+  .lnLink{gap:6px}
+  .lnLink b{font-size:13px}
+  .lnImage,.lnGrid .lnImage{height:118px}
+}

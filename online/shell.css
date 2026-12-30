@@ -1,0 +1,145 @@
+/* Keep the Mac view intact; only the toolbar and launch page are web-specific. */
+.web-symbols{position:absolute;width:0;height:0;pointer-events:none}
+html,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+html{--web-top:58px}
+body{background:var(--surf)}
+body.web-startup main,body.at-home main,body.at-home #tray,body.web-startup #appbar,body:not(.web-startup) #bootMessage{display:none}
+#bootMessage{display:grid;justify-content:center;align-content:center;justify-items:center;gap:14px;height:100%;color:var(--sub)}
+body:not(.desktop) main{height:calc(100% - var(--web-top));min-width:820px}
+body.withTray:not(.inspecting) main{height:calc(100% - var(--web-top) - 56px)}
+body:not(.at-home):not(.web-startup){overflow-x:auto}
+#drugLookup{top:calc(var(--web-top) + 54px);max-height:calc(100vh - var(--web-top) - 68px)}
+body:not(.at-home) #tray{min-width:820px}
+#appbar,#appbar>div,#appbar button,.wb-shortcuts,.wb-shortcuts button,.wb-intro,#wb-examples,#startSearch,#samplePdb strong,.wb-heading,.wb-heading h2,.web-panel-head,.wb-content footer,.web-row,.row-link,.web-buttons,.wb-link{display:flex;align-items:center}
+#appbar{height:var(--web-top);padding:0 clamp(12px,1.65vw,30px);gap:17px;background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;left:0;z-index:22;white-space:nowrap}
+#appbar button,.web-site{font-size:14px;font-weight:540;gap:7px;color:var(--sub);border-radius:9px;padding:0 10px;height:34px;justify-content:center}
+#appbar button:hover,.web-site:hover,#webPanel button:hover:not(:disabled),.wb-shortcuts button:hover,.wb-link:hover{color:var(--accent);background:var(--accent-soft)}
+#appbar .web-logo{padding:0;color:var(--ink);height:42px;flex:none}
+#appbar .web-logo:hover{background:none}
+.web-logo strong{font-size:18px;letter-spacing:-.025em}
+.web-logo span{font-size:11px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px}
+#appbar>div{gap:3px}
+#webActions{margin-left:auto}
+#appbar svg,#workbench svg:not(.wb-art svg),#webPanel svg:not(.wb-art svg){width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.web-site{display:flex;align-items:center}
+#webCount{font:600 12px/20px -apple-system,sans-serif;border-radius:6px;color:var(--accent);background:var(--accent-soft);min-width:20px;padding:0 4px}
+#appbar .web-find{background:var(--surf);border:1px solid var(--rule);gap:10px}
+.keytip{font:12px/20px -apple-system,sans-serif;color:var(--sub);padding:0 6px;border-radius:5px;white-space:nowrap;border:1px solid var(--rule);background:var(--paper)}
+#appbar [aria-pressed=true] svg{color:var(--accent);fill:currentColor}
+.at-home #appbar #navActions,.at-home #appbar #webShare,.at-home #appbar #aaMark,.at-home #appbar #webExport{display:none}
+#workbench{height:calc(100% - var(--web-top));overflow:auto;background:radial-gradient(ellipse 65% 70% at 64% 0%,color-mix(in srgb,var(--accent) 6%,transparent),transparent),var(--surf)}
+.wb-content{max-width:1200px;width:91%;margin:0 auto;padding:clamp(28px,5.3vh,70px) 0 32px}
+.wb-intro{gap:4%;justify-content:space-between;margin:0 0 clamp(24px,4.5vh,48px)}
+.wb-start{flex:1;min-width:0}
+.wb-start h1{font-size:clamp(31px,2.55vw,42px);font-weight:630;letter-spacing:-.035em;margin:0 0 19px;line-height:1.28}
+#startSearch{border:1px solid color-mix(in srgb,var(--rule),var(--accent) 16%);width:100%;border-radius:15px;gap:13px;background:var(--paper);color:var(--sub);font-size:16px;padding:0 17px;height:60px;text-align:left;box-shadow:0 6px 22px #06141d0b}
+#startSearch:hover{border-color:var(--accent)}
+#workbench #startSearch svg{width:22px;height:22px;color:var(--accent)}
+#startSearch span{flex:1}
+#wb-examples{gap:10px;margin-top:15px;color:var(--sub);font-size:13px}
+#wb-examples button{border:1px solid var(--rule);color:var(--ink);background:var(--paper);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:4px 11px;border-radius:7px}
+#wb-examples button:hover{border-color:var(--accent);color:var(--accent)}
+#samplePdb{width:34%;min-width:310px;position:relative;overflow:hidden;text-align:left;height:194px;isolation:isolate;border-radius:18px;background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--accent) 12%,var(--paper)),var(--paper) 78%);border:1px solid var(--rule)}
+#samplePdb:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--rule) 1px,transparent 1.2px) 0 0/18px 18px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+#samplePdb:hover,.module-card:hover{border-color:color-mix(in srgb,var(--accent) 70%,var(--rule));filter:none;box-shadow:0 6px 20px #0b202115}
+#samplePdb canvas{position:absolute;right:-1%;width:60%;max-width:245px;top:50%;transform:translateY(-50%);z-index:-1;filter:drop-shadow(0 3px 4px #07191822);transition:transform .25s}
+#samplePdb:hover canvas{transform:translateY(-50%) scale(1.04)}
+#samplePdb>span{display:grid;justify-items:start;gap:4px;padding:20px 6%}
+#samplePdb small{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.06em}
+#samplePdb b{margin-top:10px;font-size:21px}
+#samplePdb em{font-style:normal;color:var(--sub);font-size:14px}
+#samplePdb strong{color:var(--accent);margin-top:16px;font-size:14px;gap:6px;font-weight:580}
+#wb-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.module-card{display:flex;justify-content:space-between;text-align:left;gap:8px;align-items:center;min-height:125px;position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:16px;background:var(--paper);padding:16px 8px 16px 20px;transition:border-color .15s,box-shadow .15s}
+.module-card>span:first-child{display:grid;gap:8px;flex:none}
+.module-card b{font-size:19px;font-weight:620}
+.module-card small{font-size:13px;color:var(--sub)}
+.wb-art{display:grid;place-items:center;pointer-events:none;min-width:0}
+.wb-art svg{width:100%;height:100%;max-height:94px;display:block}
+.module-card .wb-art{width:52%;color:var(--ink)}
+.module-card .wb-art svg{opacity:.95}
+.wb-shortcuts{margin:15px 0 30px;gap:6px;flex-wrap:wrap}
+.wb-shortcuts button{gap:7px;padding:7px 10px;border-radius:8px;color:var(--sub);font-size:14px}
+.wb-shortcuts button:last-child{margin-left:auto;color:var(--accent)}
+.wb-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wb-split>section{min-width:0}
+.wb-heading,.web-panel-head,.wb-content footer{justify-content:space-between}
+.wb-heading{height:46px}
+.wb-heading h2,.web-panel-head h2{font-size:17px;margin:0;font-weight:600;gap:9px}
+.wb-heading svg{color:var(--accent)}
+.wb-heading button{font-size:13px;color:var(--sub)}
+.wb-heading button:hover{color:var(--accent)}
+.wb-content footer{color:var(--sub);border-top:1px solid var(--rule);font-size:12px;margin-top:36px;padding:18px 0 0;gap:10px;flex-wrap:wrap}
+.wb-content footer a{color:var(--accent);text-decoration:none}
+.wb-box,.web-list{border-radius:14px;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.wb-box{min-height:153px}
+.web-row,.row-link{gap:10px;min-width:0}
+.web-row+.web-row{border-top:1px solid var(--rule)}
+.web-row{padding:0 13px}
+.row-link{flex:1;min-height:50px;text-align:left}
+.row-link b{font-size:15px;white-space:nowrap;font-weight:560;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.row-link span,.row-link em{color:var(--sub);font-size:13px;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-link em{margin-left:auto;flex:none}
+.row-link:hover b,.web-row button:hover{color:var(--accent)}
+.wb-empty{min-height:151px;display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:column;color:var(--sub);text-align:center;padding:12px;font-size:14px}
+.wb-empty .wb-link{font-size:14px;gap:5px;padding:6px 10px;border-radius:8px;color:var(--accent)}
+.wb-empty strong{color:var(--ink);font-size:15px;font-weight:560}
+#wb-modules [data-web=disease] svg{height:63px;stroke-width:1.2;color:var(--accent)}
+#webToast{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:15px;font-weight:550;box-shadow:0 6px 25px #0002;border-radius:12px;padding:10px 20px;pointer-events:none;z-index:2000}
+#webPanel{width:min(520px,94vw);max-height:84vh;overflow:auto;border-radius:18px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);box-shadow:0px 24px 72px #0004;padding:0}
+#webPanel::backdrop{background:#030f1966;backdrop-filter:blur(5px)}
+.web-panel-head{padding:15px 20px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:1}
+.web-panel-head button{font-size:23px;width:30px;height:30px;line-height:1;border-radius:8px;color:var(--sub)}
+#webPanelBody{padding:20px}
+#webPanelBody p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--sub)}
+#webPanelBody :last-child{margin-bottom:0}
+#webPanelBody input{width:100%;padding:10px;border-radius:8px;color:var(--ink);background:var(--surf);border:1px solid var(--rule);user-select:text}
+.web-buttons{flex-wrap:wrap;gap:10px;justify-content:flex-end}
+#webPanelBody>*+.web-buttons{margin-top:18px}
+#webPanel .web-buttons button,.web-chips button,.web-row>button:not(.row-link){background:var(--surf);font-size:14px;border-radius:9px;padding:8px 12px}
+#webPanel .web-buttons .primary,.web-chips button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft);font-weight:620}
+#webPanel .web-buttons button:disabled{opacity:.5;cursor:default}
+.web-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.web-chips button{border:1px solid var(--rule);display:flex;gap:9px;align-items:center;justify-content:center}
+.web-chips i{width:16px;height:16px;border-radius:50%;border:1px solid var(--rule)}
+.web-chips [aria-pressed=true]{border-color:var(--accent)}
+article :is(p,dd,td,.copyable),#sheet p{user-select:text;-webkit-user-select:text}
+@media(max-width:1210px){
+  #appbar{gap:9px}#appbar button{padding:0 7px}.web-site{display:none}
+  .module-card{padding:13px}.module-card small{font-size:12px}
+}
+@media(max-width:1060px){
+  #webActions button span,.keytip{display:none}
+  .wb-shortcuts button{font-size:13px;padding:6px}
+  .wb-content{width:94%}#wb-modules{gap:10px}.module-card{min-height:100px}
+}
+@media(max-width:865px){
+  #wb-modules{grid-template-columns:repeat(2,1fr)}
+  .module-card .wb-art{max-width:135px}
+  .wb-shortcuts button:last-child{margin-left:0}
+  .wb-intro{gap:16px}#samplePdb{min-width:274px}
+  #samplePdb>span{padding-left:15px}
+  #wb-examples{gap:6px}#wb-examples button{padding:4px 7px}
+  .web-logo span{display:none}#appbar{padding:0 9px}
+}
+@media(max-width:735px){
+  .wb-split{grid-template-columns:1fr;gap:12px}
+  .wb-intro{display:grid;grid-template-columns:100%}
+  #samplePdb{width:100%;height:152px}#samplePdb canvas{max-width:182px;right:3%}
+  .wb-content{padding-top:22px;width:91%}
+  #startSearch{font-size:14px;line-height:1.4;padding:0 12px}
+  #wb-examples{font-size:12px;gap:5px;flex-wrap:wrap}#wb-examples button{font-size:12px}
+  .wb-intro,.wb-shortcuts{margin-bottom:16px}
+  .wb-start h1{font-size:26px;margin-bottom:12px}
+  .module-card b{font-size:16px}.module-card{padding:10px 6px 10px 12px;min-height:88px}
+  .module-card .wb-art svg{max-height:66px}#wb-modules [data-web=disease] svg{height:40px}
+  #appbar{overflow-x:auto;scrollbar-width:none}#appbar>div{flex-shrink:0}
+  body:not(.at-home) #appbar .web-logo{display:none}
+  #navActions button span{display:none}
+}
+@media(prefers-reduced-motion:reduce){#samplePdb:hover canvas{transform:translateY(-50%)}}
+/* The desktop host owns the entire window. In the browser the header stays visible. */
+body.inspecting.withTray main{height:calc(100% - var(--web-top))}
+body.inspecting:not(.onlineDrug) .plate{top:var(--web-top);height:calc(100% - var(--web-top))}
+#webPanelBody select{font:inherit;padding:5px 8px;border-radius:8px;color:var(--ink);background:var(--surf);border:1px solid var(--rule)}
+#appbar .web-site{text-decoration:none}

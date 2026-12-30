@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="sea" x2=".9" y2="1"><stop stop-color="#63f0ce"/><stop offset=".48" stop-color="#0b9e9d"/><stop offset="1" stop-color="#154b75"/></linearGradient>
+ <linearGradient id="milk" x2=".12" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b5fff0"/></linearGradient>
+ <radialGradient id="glow" cx=".3" cy=".25" r=".97"><stop stop-color="#fffcce"/><stop offset="1" stop-color="#ffd071"/></radialGradient>
+</defs>
+<rect x="98" y="110" width="828" height="828" rx="188" fill="#224458" opacity=".15"/>
+<rect x="96" y="96" width="832" height="832" rx="188" fill="url(#sea)"/>
+<rect x="104" y="104" width="816" height="816" rx="181" fill="none" stroke="#c6fff7" opacity=".25" stroke-width="9"/>
+<path stroke="#062a4b" opacity=".22" d="M278 422L477 307L674 422V652L477 765L278 652ZM674 422L776 284" fill="none" stroke-width="62" stroke-linejoin="round"/>
+<path stroke="url(#milk)" d="M278 411L477 296L674 411V641L477 754L278 641ZM674 411L776 273" fill="none" stroke-width="51" stroke-linejoin="round"/>
+<circle cx="477" cy="296" r="61" fill="url(#milk)"/><circle cx="278" cy="641" r="61" fill="url(#milk)"/>
+<circle cx="674" cy="411" r="53" fill="url(#milk)"/><circle cx="776" cy="273" r="63" fill="url(#glow)"/>
+<path d="M362 477V582L451 633" fill="none" stroke="#d1fff6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" opacity=".84"/>
+</svg>

@@ -1,0 +1,259 @@
+/* Atlas controls stay outside the independently scrolling results. */
+.shelf:has(#catalog.drug){grid-template-rows:34px auto 40px auto minmax(0,1fr)}
+.shelf:has(#catalog.drug) #browseTools{grid-row:3}
+.shelf:has(#catalog.drug) #rxAdvanced{grid-row:4}
+.shelf:has(#catalog.drug) #catalog{grid-row:5}
+.desktop .shelf:has(#catalog.drug){grid-template-rows:32px auto 40px auto minmax(0,1fr)}
+.desktop #rxBrowser,.desktop #rxAdvanced{display:none}
+.rxNav,.rxRoutes,.rxLine,#rxFacet,.tagLine,.pdbRow,.rxQuick,.rxSections,.rxCompareBar,.rxCardHead,#rxControls,#spectrum{
+ display:flex;align-items:center;gap:6px;min-width:0
+}
+.rxNav{height:38px;border-bottom:1px solid var(--rule);justify-content:space-between;gap:8px}
+.rxRoutes{align-self:stretch;gap:16px}
+.rxRoutes button{height:100%;font-size:14px;font-weight:550;white-space:nowrap;color:var(--sub);border-bottom:2px solid transparent}
+.rxRoutes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
+#rxCount{font-size:12px;color:var(--sub);white-space:nowrap;margin-left:auto}
+#moreFilters,#topicButton,#rxAdvanced button,#rxControls button,.rxSections>button,.pdbRow button,.rxCompareBar button,.pocketToggle{
+ border-radius:8px;font-size:13px;padding:4px 8px;white-space:nowrap;background:var(--accent-soft);color:var(--accent);font-weight:580
+}
+#moreFilters{display:flex;gap:4px;align-items:center}
+#moreFilters[aria-pressed=true],#rxAdvanced button[aria-pressed=true],.rxCompareBar button[aria-pressed=true],.pdbRow button[aria-pressed=true],.pocketToggle[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+#rxFacet{margin:7px 0 0}
+#rxFacet select,#generation{min-width:0;flex:1;padding:2px 6px;border-radius:8px;font:inherit;font-size:13px;font-weight:550;color:var(--ink);background:var(--tile);border:0;height:29px}
+#topic{background:var(--paper);border-radius:10px;margin:6px 0 1px;padding:8px 11px;font-size:13px;line-height:1.5;max-height:115px;overflow:auto}
+#topic strong{color:var(--accent)}
+#topic small,#spectrum small{font-size:12px;color:var(--sub)}
+#topic .facetLink{margin:4px 0 2px;padding:2px 6px}
+#rxAdvanced{padding:2px 0 8px;max-height:113px;overflow:auto}
+#spectrum{flex-wrap:wrap;gap:4px;margin-top:6px}
+#spectrum button{font-size:12px;padding:3px 7px}
+#spectrum small{flex-basis:100%}
+#catalog.drug.ordered{grid-auto-rows:auto}
+#catalog.drug.ordered .entry{height:150px}
+.genHeading{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--accent);font-size:13px;margin:5px 2px 0}
+.genHeading:after{content:'';flex:1;height:1px;background:var(--rule)}
+.tile-head .genTag{font-weight:600;color:var(--sub)}
+#catalog.drug .entry[data-rank]:before{top:3px;left:3px}
+#catalog.drug .entry[data-rank] .tile-head{padding-left:15px}
+.book-title:has(.pocketToggle){gap:5px}
+.book-title:has(.pocketToggle)>div{min-width:0;flex:1}
+.book-title:has(.pocketToggle) h2{font-size:19px}
+.book-title:has(.pocketToggle) .eyebrow{font-size:11.5px}
+.book-title:has(.pocketToggle) #expandFigure,.pocketToggle{padding:5px 7px;font-size:12px}
+.rxQuick{justify-content:space-between;margin:10px 0;color:var(--sub);font-size:12px}
+.rxQuick b{font-size:15px;color:var(--ink)}
+.rxSections{padding:5px 0;justify-content:space-between;position:sticky;top:-1px;background:var(--paper);z-index:1;border-bottom:1px solid var(--rule)}
+.inspecting .rxSections{z-index:0}
+.rxSections .tabs{flex:1;min-height:31px}
+.rxSections>button{height:29px}
+.tagLine{flex-wrap:wrap;margin:8px 0 5px;gap:5px;font-size:13px}
+.tagLine strong{font-weight:600;margin-right:3px}
+.facetLink,.residueContacts button,.effectTags span{font-size:13px;padding:4px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);line-height:1.35}
+.rxText,.rxSection{font-size:14px;line-height:1.55}
+.rxText{margin:8px 0}
+.rxSection h3{font-size:14px;margin:12px 0 5px}
+.rxSection .sectionTitle{color:var(--accent);font-size:15px;padding-top:8px;border-top:1px solid var(--rule)}
+.rxFields{margin:8px 0}
+.rxFields>div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px;padding:6px 0;font-size:13px;border-bottom:1px solid color-mix(in srgb,var(--rule) 65%,transparent)}
+.rxFields dt{color:var(--sub)}
+.rxFields dd{margin:0;font-weight:510;overflow-wrap:anywhere}
+.labelSource,.pocketInfo,.riskNote{background:var(--surf);border-radius:10px;padding:10px 12px;margin:9px 0;font-size:13px;line-height:1.55}
+.labelTitle,.pocketInfo p{font-size:12px;margin:4px 0;color:var(--sub);overflow-wrap:anywhere}
+.labelSource a{display:inline-block;margin-top:4px}
+.riskNote{border-left:3px solid var(--s)}
+.effectTags,.residueContacts,#pdbEntries{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.effectTags span{background:var(--tile);color:var(--ink)}
+.residueContacts{max-height:152px;overflow-y:auto}
+.residueContacts small{font-size:11px}
+.residueContacts button:is(:hover,:focus-visible){color:var(--ink);background:color-mix(in srgb,var(--s) 35%,var(--paper))}
+.pdbRow{justify-content:space-between;flex-wrap:wrap;margin:3px 0 7px;font-size:13px}
+#pdbEntries{font-size:13px;max-height:145px;overflow-y:auto;gap:6px 10px}
+.rxWide main{display:block}
+.rxWide .shelf{display:none}
+.rxWide .detail{height:100%;border:0}
+.rxCompareBar{gap:5px;flex-wrap:wrap;background:var(--paper);padding:2px 0}
+.rxCompareBar b{font-size:13px;margin-right:3px}
+.rxCompareBar button{font-size:12px;padding:5px 7px}
+.rxCompareBar button:disabled{cursor:default;color:var(--sub);opacity:.58;background:var(--tile)}
+.rxCompareBar button:last-child{margin-left:auto}
+.rxExplain{margin:6px 0 10px}
+.rxCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.rxWide .rxCards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.rxCompareCard{border:1px solid var(--rule);border-radius:12px;padding:8px;min-width:0}
+.rxCompareCard a,.rxTable a{font-size:12px}
+.rxCardHead{justify-content:space-between}
+.rxCardHead button:first-child{font-weight:640;text-align:left;color:var(--accent);overflow-wrap:anywhere}
+.rxCardHead button:last-child{width:22px;height:22px;border-radius:50%;font-size:16px;line-height:1;flex-shrink:0;background:var(--tile)}
+.rxCmpDiagram{width:100%;height:105px}
+.rxWide .rxCmpDiagram{height:150px}
+.rxCmpDiagram svg{height:100%;width:100%;display:block}
+.rxCmpDiagram [data-glow=delta]{display:block;opacity:.36;stroke:var(--s);stroke-width:14px}
+.rxCompareCard .rxFields>div{display:block;font-size:13px}
+.rxCompareCard .rxFields dt{font-size:12px}
+.rxCompareCard .rxFields dd{margin-top:2px}
+.rxWide .rxCompareCard .rxFields>div{display:grid;grid-template-columns:64px minmax(0,1fr)}
+.rxTable{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.rxTable table{border-spacing:0;min-width:100%;font-size:13px;text-align:left;table-layout:fixed}
+.rxTable th,.rxTable td{background:var(--paper);min-width:156px;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;max-width:240px}
+.rxTable tr>*:first-child{width:78px;min-width:78px;position:sticky;left:0;color:var(--sub);border-right:1px solid var(--rule);font-weight:550;z-index:1}
+.rxTable tbody tr:nth-child(odd)>*{background:var(--surf)}
+.rxWide .rxTable tr>*:not(:first-child){min-width:215px}
+.rxWide .search{max-width:430px}
+@media(max-width:870px){
+ .rxRoutes{gap:12px}
+ .rxNav{gap:6px}
+ .rxRoutes button{font-size:13px}
+ .book-title:has(.pocketToggle) h2{font-size:17px}
+}
+#topic button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+.rxMolecule .plate .structure.drug{height:clamp(134px,26vh,232px)}
+.rxMolecule .plate .structure[data-view^="pocket:"]{height:clamp(200px,41vh,338px)}
+.inspecting .rxMolecule .plate .structure.drug{height:auto}
+.rxMolecule .plate .caption{font-size:12px;margin-bottom:6px}
+.rxMolecule .drug-links{margin:4px 0 8px}
+.rxSections{margin-top:5px}
+.inspecting .plate{z-index:3}
+.rxWide #rxControls{margin-right:auto}
+.rxWide .rxCards{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.rxCompareCard .rxCardHead{align-items:start}
+.rxCompareCard .rxCmpDiagram{margin:2px auto}
+.rxWide .rxCompareBar{margin-bottom:3px}
+.rxWide .rxTable tr>*:first-child{min-width:86px}
+#catalog.drug .tile-head small{margin-left:auto}
+#catalog.drug .tile-head span{max-width:100%}
+#rxAdvanced .rxLine button{font-size:12px}
+.rxWide #rxControls{width:100%}
+.rxWideTitle{margin-left:auto;color:var(--sub);font-size:14px;letter-spacing:1px}
+/* The controls are outside the canvas so zooming the scene never scales text. */
+mol-ball-view.pocketScene{
+  display:flex!important;flex-direction:column;align-items:stretch;min-height:0!important;
+  --pocket-c:light-dark(#008871,#55dec4);
+  --pocket-protein:light-dark(#657d9a,#a2bdd3);
+}
+.pocketScene canvas{flex:1 1 0;min-height:0}
+.plate:has(.pocketScene){container-type:inline-size}
+.inspecting .plate:has(.pocketScene){
+  padding:10px 12px 12px;
+  background:radial-gradient(ellipse at 48% 46%,color-mix(in srgb,var(--accent) 5%,var(--surf)),var(--surf) 72%);
+}
+.inspecting .plate:has(.pocketScene) .structure{margin:0}
+.pocketTools,.pocketModes,.pocketKey,.pocketKey span,.neighborTitle,.pocketMeta,.pocketInfo .pdbRow{display:flex;align-items:center}
+.pocketTools{gap:6px;color:var(--sub);flex-shrink:0;min-height:34px}
+.pocketTools button{border-radius:7px;font-size:13px;color:var(--sub);padding:0 10px;height:28px;line-height:1.2;background:transparent;font-weight:550}
+.pocketTools button:hover{color:var(--ink);background:var(--tile)}
+.pocketModes{background:var(--tile);border-radius:9px;padding:3px;gap:1px}
+.pocketModes button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 3px #0001}
+.pocketTools [data-labels]{height:31px;color:var(--sub);border:1px solid var(--rule)}
+.pocketTools [data-labels][aria-pressed=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pocketTools button[data-reset-camera]{font:500 21px/1 -apple-system;width:30px;padding:0}
+.pocketKey{gap:17px;justify-content:center;flex-shrink:0;font-size:12px;color:var(--sub);margin:0 0 3px}
+.pocketKey span{gap:5px}
+.pocketKey span:before{content:'';display:block;background:var(--pocket-c);width:8px;height:8px;border-radius:50%}
+.pocketKey span+span:before{background:var(--pocket-protein)}
+.rxMolecule .plate:has(.pocketScene) .caption{font-size:12px;margin:6px 0 1px;text-align:center;line-height:1.45}
+.plate:has(.pocketScene) .caption small{font-size:inherit}
+.plate:has(.pocketScene) .caption small:before{content:'　'}
+@container(max-width:375px){
+  .pocketTools{gap:3px}
+  .pocketTools button{padding:0 7px;font-size:12px}
+  .plate .caption small,.pocketKey{display:none}
+}
+@container(max-width:267px){
+  .pocketTools button{padding:0 5px}
+  .pocketTools button[data-reset-camera]{display:none}
+}
+.inspecting .detailShortcuts:has(+.rxMolecule .pocketInfo){display:none}
+.pocketInfo{padding:11px 12px 10px;margin:11px 0 13px}
+.pocketInfo .pdbRow{gap:5px;justify-content:start;margin:0;flex-wrap:wrap}
+.pocketInfo .pdbRow a{margin-left:auto}
+.pocketInfo .pdbRow button{font-size:13px;font-weight:650;letter-spacing:.25px}
+.pocketInfo .pdbRow button[aria-pressed=true]{cursor:default}
+.pocketMeta{font-size:13px;gap:6px;font-variant-numeric:tabular-nums;margin:10px 0 4px;flex-wrap:wrap}
+.pocketMeta b{color:var(--ink)}
+.pocketMeta span{color:var(--sub)}
+.pocketInfo details{color:var(--sub);font-size:12px;line-height:1.5}
+.pocketInfo summary{cursor:pointer}
+.pocketInfo details p{font-size:12px;line-height:1.55}
+.neighborTitle{font-size:14px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.neighborTitle span{font-size:12px;font-weight:450;color:var(--sub)}
+.pocketInfo .residueContacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(123px,100%),1fr));gap:4px 6px;grid-auto-rows:32px;max-height:180px;margin:6px -2px;padding:2px;scrollbar-width:thin}
+.pocketInfo .residueContacts button{font-size:13px;display:flex;gap:4px;align-items:baseline;background:var(--paper);padding:7px 8px;line-height:1.35;color:var(--ink);font-weight:550;min-width:0;font-variant-numeric:tabular-nums}
+.residueContacts button:before{content:'';height:6px;width:6px;border-radius:50%;align-self:center;background:var(--rule);flex:none}
+.residueContacts button.inView:before{background:var(--accent)}
+.pocketInfo .residueContacts button small{font-size:11.5px;color:var(--sub);font-weight:400}
+.residueContacts button .pocketDistance{margin-left:auto;color:var(--sub);font-weight:450;font-size:12px;white-space:nowrap}
+.pocketInfo .residueContacts button:is(.nearby,:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--s);background:color-mix(in srgb,var(--s) 11%,var(--paper))}
+.pocketInfo .residueContacts button.nearby:before{background:var(--s)}
+.pocketInfo .pocketHint{font-size:11.5px;color:var(--sub);line-height:1.55;margin:7px 0 0}
+@media(min-height:680px){.pocketInfo .residueContacts{max-height:252px}}
+@media(min-height:800px){.pocketInfo .residueContacts{max-height:324px}}
+/* Whole structure and pocket share a single stage and two independent cameras. */
+.pocketScene,.pocketInfo{
+  --hydrogen:light-dark(#006d97,#75e6ff);
+  --hydrophobic:light-dark(#905716,#ffd07b);
+  --metal:light-dark(#8245ba,#d4aaff)
+}
+.pocketScene .pocketTools{margin:0 35px 0 0}
+.pocketScene .pocketTools>.pocketModes{margin-right:auto}
+.pocketScene .pocketTools button{height:29px;padding:0 12px}
+.pocketScene button[data-reset-camera]{padding:0}
+.complexFooter,.complexKey,.chainList{display:flex;align-items:center;justify-content:center;gap:6px}
+.complexFooter{flex:none;flex-direction:column;margin-bottom:3px}
+.complexFooter .pocketModes button{font:550 12px -apple-system;padding:6px 13px;color:var(--sub);border-radius:6px}
+.complexFooter .pocketModes button[aria-pressed=true]{color:var(--accent)}
+.complexFooter .pocketModes button:disabled{opacity:.4;cursor:default}
+.complexKey{color:var(--sub);font-size:12px;min-height:19px;gap:15px}
+.complexKey span,.chainList button{display:inline-flex;align-items:center;gap:5px}
+.chainList{max-width:100%;overflow:auto;justify-content:safe center;scrollbar-width:thin;padding:1px 2px}
+.chainList button{flex:none;color:var(--sub);font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;background:var(--tile);border:1px solid transparent}
+.chainList button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chainList button:not([data-chain=null]):before,.complexKey span:before,.pair span:first-child:before{display:inline-block;content:'';border-radius:50%;width:8px;height:8px;background:var(--chain-color,var(--pair))}
+.complexKey span:before{border-radius:2px;width:12px;height:3px}
+.hbond{--pair:var(--hydrogen)}
+.hydrophobic{--pair:var(--hydrophobic)}
+.metal{--pair:var(--metal)}
+.chainSummary{font-size:12px;color:var(--sub);margin-top:4px}
+.typeFilters{display:flex;gap:3px;margin:8px 0;padding:3px;background:var(--tile);border-radius:8px}
+.typeFilters button{color:var(--sub);border-radius:6px;font-weight:580;padding:4px;flex:auto;white-space:nowrap;font-size:12px}
+.typeFilters button[aria-pressed=true]{background:var(--paper);color:var(--accent)}
+.pairs{max-height:176px;overflow:auto;scrollbar-width:thin;display:grid;gap:4px;font-size:12px;color:var(--sub)}
+.pairs .pair{display:grid;grid-template-columns:minmax(0,1fr) auto 63px;text-align:left;align-items:center;padding:0 8px;height:32px;border-radius:7px;gap:5px;background:var(--paper);font-variant-numeric:tabular-nums}
+.pair span:first-child{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:560;white-space:nowrap}
+.pair span:nth-child(2){font-size:11.5px;letter-spacing:.1px}
+.pair span:last-child{text-align:right}
+.pair:is(.pinned,.lit,:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--pair);background:color-mix(in srgb,var(--pair) 10%,var(--paper))}
+.pair.shown span:last-child{color:var(--pair)}
+.pairNotes{margin-top:7px}
+.pocketInfo .allNeighbors{border-top:1px solid var(--rule);margin-top:8px;padding-top:8px}
+.pocketInfo .allNeighbors summary{font-size:13px;font-weight:600;color:var(--accent)}
+@media (min-height:730px){.pairs{max-height:248px}}
+@media (max-height:580px){.pairs{max-height:140px}}
+@container(max-width:376px){
+ .pocketScene .pocketTools{margin-right:0}
+ .pocketScene .pocketTools button,.complexFooter .pocketModes button{padding:4px 7px;font-size:12px}
+ .pocketScene .pocketTools button[data-reset-camera]{padding:0;font-size:19px}
+ .complexKey{display:none}
+ .complexFooter{gap:0}
+ .chainList button{padding:2px 6px}
+ .pocketScene .complexFooter .pocketModes button{padding:4px 9px}
+}
+
+.complexFooter .chainList{flex:none;scrollbar-width:none;min-height:31px;color:var(--sub);font-size:12px}
+.chainList::-webkit-scrollbar{display:none}
+.pocketInfo .pair span:nth-child(2){font-variant-numeric:tabular-nums}
+.typeFilters button:not([data-type=all]):before{display:inline-block;content:'';height:7px;width:7px;background:var(--hydrogen);border-radius:50%;margin-right:4px;vertical-align:1px}
+.typeFilters button[data-type=hydrophobic]:before{background:var(--hydrophobic)}
+.typeFilters button[data-type=metal]:before{background:var(--metal)}
+.pair.shown span:first-child{font-weight:650}
+.pocketInfo .allNeighbors[open] .residueContacts{max-height:144px}
+.pocketScene[data-range=full] canvas{cursor:grab}
+@container(max-width:320px){
+ .pocketScene .pocketTools .pocketModes{margin-right:0}
+ .pocketScene .pocketTools button{padding:3px 5px}
+ .pocketScene .chainList{min-height:25px}
+ .pocketScene .complexFooter .pocketModes button{padding:4px 6px}
+ .pocketScene .chainList span{display:none}
+ .pocketScene .chainList:has(span){display:none}
+}
+
+body:not(.inspecting) .rxMolecule .plate .structure[data-view^="pocket:"]{height:clamp(318px,49vh,400px)}

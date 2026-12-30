@@ -1,0 +1,17 @@
+name: 功能建议
+description: 介绍一次希望变得更方便的查询或比较
+title: "[建议] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: 你想完成什么任务
+      description: 可以给出一个具体分子或一次查询操作作为例子。
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 现在哪里不方便，怎样改进会更好
+    validations:
+      required: true

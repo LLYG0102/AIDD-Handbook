@@ -1,0 +1,47 @@
+name: macOS build and data checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install build dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Check JavaScript and Python syntax
+        run: |
+          for file in src/*.js site/*.js site/assets/*.js online/*.js online/structure/*.js online/structure/*.mjs tests/*.mjs tests/*.cjs; do node --check "$file"; done
+          python -m compileall -q src scripts
+      - name: Build the app and check the dataset
+        run: |
+          bash build.sh
+          node tests/check-data.mjs
+          node online/structure/check.mjs
+          node tests/check-pocket.mjs
+          node tests/check-complexes.mjs
+          node tests/check-labels.mjs
+          codesign --verify --strict --verbose build/AIDDHandbook.app
+      - name: Check source archive
+        run: |
+          git ls-files | LC_ALL=C sort | diff -u scripts/source-files.txt -
+          python scripts/package_site.py
+          cd dist
+          shasum -a 256 -c *.sha256
+          for zip in *.zip; do unzip -tq "$zip"; done

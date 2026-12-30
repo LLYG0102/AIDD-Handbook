@@ -1,0 +1,65 @@
+<svg class="web-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M21 12a3 3 0 0 1-3 3h-3a2 2 0 0 0-1.6 3.2A1.7 1.7 0 0 1 12 21a9 9 0 1 1 9-9Z"/><circle cx="7.6" cy="12" r=".8"/><circle cx="11" cy="7.6" r=".8"/><circle cx="16" cy="9" r=".8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M9 8 12 5a5 5 0 0 1 7 7l-3 3M15 16l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><rect x="2.5" y="4" width="7.5" height="16" rx="2"/><rect x="14" y="4" width="7.5" height="16" rx="2"/></symbol>
+  <symbol id="i-chem" viewBox="0 0 24 24"><path d="m10.5 4-7 4v8l7 4 7-4V8ZM6 10v4m7-6 2 1m-2 7 2-1m2.5-7.5L21 4"/><circle cx="21" cy="4" r="1.2"/></symbol>
+  <symbol id="i-recent" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .9-5.2 5 1.3 7-6.1-3.4-6.1 3.4 1.3-7-5.2-5 7-.9Z"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+</svg>
+<header id="appbar">
+  <button class="web-logo" data-web="desk" title="打开工作台"><img src="../assets/icon.svg" width="36" height="36" alt=""><strong>AIDD 手册</strong><span>在线版</span></button>
+  <div id="navActions">
+    <button data-web="back" title="返回上一页" aria-label="返回上一页"><svg><use href="#i-left"/></svg></button>
+    <button data-web="desk" title="工作台"><svg><use href="#i-home"/></svg><span>工作台</span></button>
+    <button data-web="find" title="全局搜索" class="web-find"><svg><use href="#i-search"/></svg>全局搜索 <kbd class="keytip">Ctrl K</kbd></button>
+  </div>
+  <div id="webActions">
+    <button data-web="structure" title="粘贴 SMILES，按子结构或相似性查询"><svg><use href="#i-chem"/></svg><span>结构搜索</span></button>
+    <button data-web="compare" title="对比清单"><svg><use href="#i-compare"/></svg><span>药物对比</span><b id="webCount">0</b></button>
+    <button data-web="mark" id="aaMark" title="收藏氨基酸" hidden><svg><use href="#i-star"/></svg><span>收藏</span></button>
+    <button data-web="export" id="webExport" title="导出结构或对比数据" hidden><svg><use href="#i-export"/></svg><span>导出</span></button>
+    <button data-web="share" id="webShare" title="复制当前页面链接"><svg><use href="#i-share"/></svg><span>分享</span></button>
+    <button data-web="theme" title="切换主题" aria-haspopup="dialog"><svg><use href="#i-palette"/></svg><span>主题</span></button>
+    <a href="../index.html" class="web-site">项目官网 ↗</a>
+  </div>
+</header>
+<div id="bootMessage" role="status"><img src="../assets/icon.svg" width="48" height="48" alt="">正在载入分子手册…<noscript>请在浏览器中启用 JavaScript。</noscript></div>
+<section id="workbench" aria-label="工作台" hidden>
+  <div class="wb-content">
+    <div class="wb-intro">
+      <div class="wb-start">
+        <h1>分子速查</h1>
+        <button id="startSearch" data-web="find"><svg><use href="#i-search"/></svg><span>搜索药名、氨基酸、官能团、靶点或 PDB 编号</span><kbd class="keytip">Ctrl K</kbd></button>
+        <div id="wb-examples"><span>试试</span><button data-web-query="ymtn">ymtn</button><button data-web-query="Tyr">Tyr</button><button data-web-query="EGFR">EGFR</button><button data-web-query="MW &lt; 300">MW &lt; 300</button></div>
+      </div>
+      <button id="samplePdb" data-web="pdb" title="查看伊马替尼与 ABL 激酶的实验复合物">
+        <canvas width="480" height="430" aria-hidden="true"></canvas>
+        <span><small>PDB · 2HYY</small><b>伊马替尼</b><em>ABL 激酶域</em><strong>查看复合物 <svg><use href="#i-right"/></svg></strong></span>
+      </button>
+    </div>
+    <div id="wb-modules" aria-label="查阅入口"></div>
+    <div class="wb-shortcuts">
+      <button data-web="targets"><svg><use href="#i-target"/></svg>按靶点查药</button>
+      <button data-web="names">全部药名</button>
+      <button data-web="series">家族演化图</button>
+      <button data-web="structure">SMILES 结构搜索</button>
+      <button data-web="exampleCompare">示例对比 · ABL 抑制剂 <svg><use href="#i-right"/></svg></button>
+    </div>
+    <div class="wb-split">
+      <section><div class="wb-heading"><h2><svg><use href="#i-recent"/></svg>最近查阅</h2><button data-web="history">全部记录</button></div><div id="wb-recent"></div></section>
+      <section><div class="wb-heading"><h2><svg><use href="#i-star"/></svg>我的收藏</h2><button data-web="favorites">全部收藏</button></div><div id="wb-favorites"></div></section>
+    </div>
+    <footer><span>仅供科研与教学参考，不能用于诊疗决策。</span><span>ChEBI 258 · wwPDB　<a href="../sources.html" target="_blank" rel="noopener">数据来源与隐私 ↗</a></span></footer>
+  </div>
+</section>
+<dialog id="webPanel" aria-labelledby="webPanelTitle">
+  <div class="web-panel-head"><h2 id="webPanelTitle"></h2><button data-web="close" aria-label="关闭">×</button></div>
+  <div id="webPanelBody"></div>
+</dialog>
+<output id="webToast" role="status" hidden></output>

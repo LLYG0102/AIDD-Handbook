@@ -1,0 +1,103 @@
+/* Browser search palette. Use the active desktop palette, including the paper and ocean themes. */
+#onlineFinder{
+  color:var(--ink);background:var(--paper);padding:0;position:fixed;
+  top:clamp(15px,10vh,105px);margin:0 auto;inset-inline:0;bottom:auto;
+  width:min(675px,calc(100vw - 32px));max-width:none;max-height:min(700px,82vh);
+  max-height:min(700px,82dvh);overflow:hidden;border:1px solid var(--rule);border-radius:16px;
+  box-shadow:0 24px 80px #00101c55,0 4px 15px #00101c20;
+  font:inherit;-webkit-user-select:none;user-select:none
+}
+#onlineFinder[open]{display:flex;flex-direction:column}
+#onlineFinder::backdrop{background:#06131866;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#onlineFinder .fd-top,#onlineFinder .fd-foot,#onlineFinder .fd-tabs,#onlineFinder .fd-samples,#onlineFinder .fd-option,#onlineFinder .fd-name{
+  display:flex;align-items:center;min-width:0
+}
+#onlineFinder svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#onlineFinder .fd-top{gap:12px;padding:12px 18px;flex:none}
+#onlineFinder .fd-top>svg{color:var(--accent);width:22px;height:22px}
+#onlineQuery{
+  flex:1;min-width:0;font-size:17px;font-weight:500;line-height:1.35;letter-spacing:.01em;
+  outline:0;border:0;background:none;box-shadow:none;padding:6px 0;caret-color:var(--accent);color:var(--ink);
+  user-select:text;-webkit-user-select:text;border-radius:0
+}
+#onlineQuery::placeholder{font-size:15px;font-weight:420;color:var(--sub);opacity:.94}
+#onlineFinder .fd-clear{height:24px;width:24px;border-radius:50%;color:var(--sub);background:var(--tile);display:grid;place-items:center}
+#onlineFinder .fd-clear svg{width:16px;height:16px}
+#onlineFinder .fd-close{color:var(--sub);font-size:14px;padding:5px 0 5px 6px}
+#onlineFinder .fd-clear:hover,#onlineFinder .fd-close:hover{color:var(--accent)}
+#onlineFinder .fd-tabs,#onlineFinder .fd-samples{
+  gap:4px;flex:none;white-space:nowrap;overflow-x:auto;scrollbar-width:none
+}
+#onlineFinder .fd-tabs{padding:0 15px 12px;border-bottom:1px solid var(--rule)}
+#onlineFinder .fd-tabs button,#onlineFinder .fd-samples button{
+  flex:none;font-size:14px;font-weight:510;color:var(--sub);padding:5px 12px;border-radius:7px;outline-offset:-2px
+}
+#onlineFinder .fd-tabs button:disabled{cursor:default;opacity:.5}
+#onlineFinder .fd-tabs button:not(:disabled):hover,#onlineFinder .fd-samples button:hover{color:var(--accent);background:var(--tile)}
+#onlineFinder .fd-tabs button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:630}
+#onlineFinder .fd-samples{padding:14px 19px 3px;gap:7px;color:var(--sub);font-size:13px}
+#onlineFinder .fd-samples span{padding-right:4px}
+#onlineFinder .fd-samples button{
+  font-size:13px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--rule);padding:5px 10px;color:var(--ink)
+}
+#fdList{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 9px 9px;scroll-padding:6px;scrollbar-width:thin}
+#onlineFinder .fd-group{color:var(--sub);font-size:13px;font-weight:570;padding:15px 11px 6px}
+#onlineFinder .fd-group small{font-size:12px;font-weight:470;margin-left:4px;font-variant-numeric:tabular-nums}
+#onlineFinder .fd-option{
+  position:relative;gap:12px;border-radius:9px;padding:8px 12px;min-height:50px;cursor:pointer;
+  font-size:15px;line-height:1.45;color:var(--ink)
+}
+#onlineFinder .fd-option[aria-selected=true]{background:var(--accent-soft)}
+#onlineFinder .fd-option>svg{color:var(--accent);opacity:0}
+#onlineFinder .fd-option[aria-selected=true]>svg{opacity:1}
+#onlineFinder .fd-mark{
+  display:grid;place-items:center;flex:none;width:31px;height:31px;border-radius:8px;
+  color:var(--accent);background:color-mix(in srgb,currentColor 9%,var(--paper))
+}
+#onlineFinder .fd-aa{color:var(--base)}
+#onlineFinder .fd-disease{color:var(--acid)}
+#onlineFinder .fd-target{color:var(--aro)}
+#onlineFinder .fd-group.fd-mark{color:var(--alk);padding:0}
+#onlineFinder .fd-pdb{color:var(--polar)}
+#onlineFinder .fd-name{flex:1;gap:10px}
+#onlineFinder .fd-name b,#onlineFinder .fd-name span,#onlineFinder .fd-note{
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0
+}
+#onlineFinder .fd-name b{font-weight:590;flex:0 0 auto;max-width:67%}
+#onlineFinder .fd-name span{font-size:14px;color:var(--sub)}
+#onlineFinder .fd-note{font-weight:480;max-width:31%;font-size:13px;color:var(--sub)}
+#onlineFinder .fd-option[aria-selected=true] .fd-note{color:var(--accent)}
+#onlineFinder .fd-empty{padding:52px 10px;text-align:center;font-size:15px}
+#onlineFinder .fd-empty p{margin:7px auto 0;color:var(--sub);font-size:14px}
+#onlineFinder .fd-foot{
+  padding:10px 20px;gap:10px;justify-content:space-between;background:var(--surf);
+  color:var(--sub);border-top:1px solid var(--rule);font-size:12px;flex:none
+}
+#onlineFinder kbd{
+  display:inline-block;padding:0 5px;font:12px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-width:20px;text-align:center;border:1px solid var(--rule);border-radius:5px;margin-left:7px;background:var(--paper)
+}
+#onlineFinder kbd+kbd{margin-left:2px}
+@media(max-width:630px){
+  #onlineFinder{top:12px;width:calc(100vw - 20px);max-height:calc(100dvh - 24px);border-radius:13px}
+  #onlineFinder .fd-top{padding:9px 13px;gap:8px}
+  #onlineFinder .fd-top>svg{width:19px;height:19px}
+  #onlineQuery{font-size:16px}
+  #onlineQuery::placeholder{font-size:14px}
+  #onlineFinder .fd-tabs{padding:0 9px 9px;gap:3px}
+  #onlineFinder .fd-tabs button{font-size:13px;padding:5px 8px}
+  #onlineFinder .fd-samples{padding:11px 13px 2px;gap:5px}
+  #onlineFinder .fd-samples button{font-size:12px;padding:5px 8px}
+  #fdList{padding:0 6px 8px}
+  #onlineFinder .fd-option{gap:9px;padding:7px 9px;min-height:56px}
+  #onlineFinder .fd-option>svg,#onlineFinder .fd-key{display:none}
+  #onlineFinder .fd-name{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  #onlineFinder .fd-name b{max-width:100%}
+  #onlineFinder .fd-name span,#onlineFinder .fd-note{font-size:12px}
+  #onlineFinder .fd-foot{padding:9px 15px}
+}
+@media(max-height:470px){
+  #onlineFinder{top:8px;max-height:calc(100dvh - 16px)}
+  #onlineFinder .fd-samples,#onlineFinder .fd-foot{display:none}
+  #onlineFinder .fd-top{padding-block:5px}
+}

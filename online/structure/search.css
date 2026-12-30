@@ -1,0 +1,91 @@
+#structureSearch {
+  width:min(990px,calc(100vw - 44px));max-width:none;max-height:min(810px,86vh);max-height:min(810px,86dvh);
+  font:inherit;color:var(--ink);background:var(--paper);margin:auto;padding:0;overflow:hidden;
+  box-shadow:0 20px 95px #04111b63;border:1px solid var(--rule);border-radius:17px;
+}
+#structureSearch[open]{display:flex;flex-direction:column}
+#structureSearch::backdrop{background:#06131872;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#structureSearch :is(.ss-title,.ss-query,.ss-modes,.ss-field,.ss-message,.ss-footer,.ss-picks) {
+  display:flex;align-items:center;min-width:0;flex-shrink:0;
+}
+#structureSearch .ss-title {padding:17px 22px 13px;gap:13px}
+#structureSearch h2 {margin:0;font-family:inherit;font-size:20px;line-height:1.45;font-weight:650}
+#structureSearch .ss-total {color:var(--sub);font-size:13px}
+#structureSearch :is(.ss-close,.ss-clear) {
+  display:grid;place-items:center;flex:none;border-radius:50%;color:var(--sub);margin-left:auto;
+}
+#structureSearch .ss-close {height:31px;width:31px}
+#structureSearch .ss-close svg {fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;width:20px;height:20px}
+#structureSearch .ss-clear {height:22px;width:22px;background:var(--tile);font-size:17px;line-height:1;margin-right:8px}
+#structureSearch :is(.ss-close,.ss-clear):hover{background:var(--tile);color:var(--accent)}
+#structureSearch .ss-query {gap:10px;padding:0 22px 16px}
+#structureSearch .ss-modes {border-radius:10px;background:var(--tile);padding:3px}
+#structureSearch .ss-modes button {font-size:14px;color:var(--sub);padding:0 15px;height:34px;border-radius:8px;white-space:nowrap}
+#structureSearch .ss-modes button[aria-pressed=true] {background:var(--paper);color:var(--accent);font-weight:620;box-shadow:0 1px 4px #081e2624}
+#structureSearch .ss-modes button:hover {color:var(--accent)}
+#structureSearch .ss-field {flex:1;height:40px;border:1px solid var(--rule);border-radius:9px;background:var(--surf)}
+#structureSearch .ss-field:focus-within {border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+#ssQuery {
+  background:none;border:0;outline:0;box-shadow:none;height:100%;padding:0 12px;flex:1;min-width:0;
+  user-select:text;-webkit-user-select:text;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);caret-color:var(--accent)
+}
+#ssQuery::placeholder{font-family:system-ui,sans-serif;color:var(--sub);opacity:.85}
+#structureSearch :is(.ss-submit,.ss-compare){border-radius:9px;padding:0 19px;background:var(--accent);color:var(--paper);font-size:14px;font-weight:620;white-space:nowrap;height:40px}
+#structureSearch button:disabled {opacity:.58;cursor:default}
+#structureSearch .ss-message {min-height:48px;border-block:1px solid var(--rule);padding:8px 22px;background:var(--surf);font-size:14px;color:var(--sub);gap:15px}
+#structureSearch .ss-message[data-tone=error] {color:var(--acid)}
+#structureSearch .ss-query-image {width:122px;height:64px;color:var(--ink);flex:none}
+#structureSearch .ss-summary {min-width:0}
+#structureSearch .ss-summary b {color:var(--ink);font-size:15px;font-weight:620}
+#structureSearch .ss-summary span {display:block;font-size:13px;margin-top:3px}
+#structureSearch .ss-browse {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--rule) transparent;scrollbar-width:thin}
+#structureSearch .ss-browse:focus {outline:none}
+#structureSearch :is(.ss-presets,.ss-results) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 22px}
+#structureSearch .ss-results:empty {padding:0}
+#structureSearch :is(.ss-sample,.ss-cell) {position:relative;border-radius:12px;border:1px solid var(--rule);background:var(--paper);transition:border-color .12s,background .12s}
+#structureSearch :is(.ss-sample,.ss-cell):hover {border-color:var(--accent);background:var(--accent-soft)}
+#structureSearch .ss-sample {min-height:144px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+#structureSearch .ss-sample .ss-diagram {width:100%;height:103px}
+#structureSearch .ss-sample b {font-size:15px;font-weight:600}
+#structureSearch .ss-sample small {font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#structureSearch .ss-diagram {display:block;color:var(--ink)}
+#structureSearch :is(.ss-diagram,.ss-query-image) svg {display:block;width:100%;height:100%;pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+#structureSearch .ss-detail {padding:9px 33px 9px 8px;display:flex;align-items:center;gap:9px;width:100%;height:100%;min-height:102px;text-align:left;border-radius:11px}
+#structureSearch .ss-detail .ss-diagram {width:47%;flex-shrink:0;height:82px}
+#structureSearch .ss-names {display:grid;min-width:0;gap:2px;flex:1;line-height:1.4}
+#structureSearch .ss-names b {font-size:15px;font-weight:600;overflow-wrap:anywhere}
+#structureSearch small {font-size:12px;display:block;color:var(--sub);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#structureSearch .ss-score {color:var(--accent);font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#structureSearch .ss-add {position:absolute;right:6px;top:7px;height:26px;width:26px;display:grid;place-items:center;background:var(--tile);color:var(--sub);border-radius:7px;font-size:16px}
+#structureSearch .ss-add:hover,#structureSearch .ss-add[aria-pressed=true] {background:var(--accent);color:var(--paper)}
+#structureSearch .ss-more {font-size:14px;margin:0 auto 16px;display:block;padding:8px 15px;min-height:36px;color:var(--accent);background:var(--accent-soft);border-radius:9px}
+#structureSearch .ss-footer {border-top:1px solid var(--rule);padding:9px 22px;min-height:49px;color:var(--sub);gap:10px;justify-content:space-between;font-size:13px}
+#structureSearch .ss-picks {gap:12px}
+#structureSearch .ss-compare {height:32px;font-size:13px;padding-inline:11px}
+@media(max-width:900px) {
+  #structureSearch .ss-results {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:660px) {
+  #structureSearch {width:calc(100vw - 18px);max-height:94vh;max-height:94dvh}
+  #structureSearch :is(.ss-title,.ss-query,.ss-message,.ss-footer,.ss-presets,.ss-results) {padding-inline:13px}
+  #structureSearch .ss-title {padding-block:10px}
+  #structureSearch .ss-query {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding-bottom:11px}
+  #structureSearch .ss-modes {grid-column:1/-1}
+  #structureSearch .ss-modes button {flex:1;height:28px}
+  #structureSearch .ss-submit {padding-inline:15px}
+  #structureSearch .ss-message {gap:9px;font-size:13px}
+  #structureSearch .ss-query-image {width:26%;height:54px}
+  #structureSearch .ss-summary b {font-size:14px}
+  #structureSearch .ss-summary span {font-size:12px}
+  #structureSearch :is(.ss-presets,.ss-results) {gap:7px;padding-block:10px}
+  #structureSearch .ss-results {grid-template-columns:minmax(0,1fr)}
+  #structureSearch .ss-sample {min-height:80px;padding:6px}
+  #structureSearch .ss-sample .ss-diagram {height:60px}
+  #structureSearch .ss-sample b {font-size:13px}
+  #structureSearch .ss-sample small {display:none}
+  #structureSearch .ss-footer,#structureSearch .ss-picks {font-size:12px;gap:7px}
+  #structureSearch .ss-footer:has(.ss-picks:not([hidden])) {justify-content:flex-end}
+  #structureSearch .ss-footer:has(.ss-picks:not([hidden])) .ss-note {display:none}
+  #structureSearch .ss-detail {min-height:83px;padding-block:6px}
+  #structureSearch .ss-detail .ss-diagram {height:74px}
+}
